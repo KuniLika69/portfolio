@@ -252,6 +252,26 @@ p, h1, h2, h3 { margin: 0; }
 .demo-status { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.45; min-height: 2.9em; }
 
 .measurements, .architecture { border-top: 1px solid var(--line); padding-block: 46px 62px; }
+.recording {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  padding: clamp(14px, 2.2vw, 23px);
+  scroll-margin-top: 20px;
+}
+.recording figcaption { margin-bottom: 14px; }
+.recording h2 { font-size: clamp(21px, 3vw, 28px); letter-spacing: -.035em; line-height: 1.15; }
+.recording figcaption p { margin: 5px 0 0; color: var(--muted); font-size: 15px; }
+.recording video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #100e14; border-radius: 12px; object-fit: contain; }
+.recording-credit { margin: 13px 0 0; color: var(--muted); font-size: 14px; }
+.recording-credit a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.synthetic-panel { margin-bottom: 44px; }
+.synthetic-panel summary { cursor: pointer; color: var(--alt); font-weight: 650; }
+.synthetic-panel summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.synthetic-panel .demo { margin-top: 15px; max-width: 680px; }
+
 .section-heading { margin-bottom: 22px; }
 .section-heading h2 {
   margin-top: 7px;
