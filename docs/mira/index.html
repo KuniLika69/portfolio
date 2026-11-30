@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Технический кейс Миры, локального голосового ассистента для Windows с потоковой озвучкой и аватаром.">
+  <meta name="theme-color" content="#151319">
+  <title>Мира — технический кейс Анжелики</title>
+  <link rel="icon" type="image/webp" href="../assets/mira-signal.webp">
+  <link rel="stylesheet" href="./mira.css">
+  <script defer src="./demo.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Перейти к кейсу</a>
+  <header class="site-header">
+    <nav class="shell header-row" aria-label="Главная навигация">
+      <a class="wordmark" href="../">Анжелика</a>
+      <a class="back-link" href="../">Портфолио</a>
+    </nav>
+  </header>
+
+  <main class="shell" id="content">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Технический кейс</p>
+        <h1 id="page-title">Мира</h1>
+        <p class="hero-lead">Локальный голосовой ассистент для Windows</p>
+        <p class="hero-detail">Диалог, голосовые команды, смена ракурса и мимика аватара в одном окне видеозвонка.</p>
+        <a class="button primary" href="https://github.com/KuniLika69/mira">Кейс на GitHub</a>
+      </div>
+
+      <section class="demo" data-shot="wide" aria-labelledby="demo-title">
+        <div class="demo-header">
+          <div>
+            <h2 id="demo-title">Камера и липсинк</h2>
+            <p>Синтетическая демонстрация</p>
+          </div>
+        </div>
+
+        <div class="stage" aria-hidden="true">
+          <div class="stage-grid"></div>
+          <div class="vignette"></div>
+          <div class="character">
+            <div class="character-body"></div>
+            <div class="character-neck"></div>
+            <div class="character-head">
+              <i class="eye eye-left"></i>
+              <i class="eye eye-right"></i>
+              <i class="mouth"></i>
+            </div>
+          </div>
+          <div class="focus-frame"></div>
+          <div class="signal">
+            <span style="--height:14px"></span><span style="--height:22px"></span>
+            <span style="--height:28px"></span><span style="--height:13px"></span>
+            <span style="--height:32px"></span><span style="--height:25px"></span>
+            <span style="--height:17px"></span><span style="--height:29px"></span>
+            <span style="--height:19px"></span><span style="--height:11px"></span>
+          </div>
+        </div>
+
+        <div class="demo-controls">
+          <div class="camera-buttons" role="group" aria-label="Ракурс синтетической камеры">
+            <button type="button" data-preset="wide" aria-pressed="true">Общий план</button>
+            <button type="button" data-preset="close" aria-pressed="false">Крупный план</button>
+          </div>
+          <button type="button" class="signal-button">Показать сигнал</button>
+        </div>
+        <p class="demo-status" aria-live="polite">Общий план показывает фигуру целиком. Сигнал управляет движением рта.</p>
+        <noscript><p class="demo-status">Для переключения ракурса и движения нужен JavaScript.</p></noscript>
+      </section>
+    </section>
+
+    <section class="measurements" aria-labelledby="measurement-title">
+      <div class="section-heading">
+        <h2 id="measurement-title">Что удалось измерить</h2>
+      </div>
+      <div class="metric-grid">
+        <article class="metric">
+          <h3>Подготовка кадра и загрузка в Tk</h3>
+          <p class="metric-result">314,56 <span aria-hidden="true">→</span><span class="visually-hidden">до</span> <strong>25,85</strong> <small>мс</small></p>
+          <p>Медиана парного теста на одинаковых живых кадрах 3840 × 1984. Приложение масштабирует видимую часть аватара, смешивает её с фоном и передаёт Tk готовый RGB-фрагмент.</p>
+        </article>
+        <article class="metric">
+          <h3>Начало озвучки из очереди</h3>
+          <p class="metric-result"><strong>0,50</strong> <small>с</small></p>
+          <p>Медиана шести прогонов от передачи готового текста в очередь до первого PCM-блока с сигналом. Замер охватывает синтез и программный аудиобуфер.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="architecture" aria-labelledby="architecture-title">
+      <div class="section-heading">
+        <h2 id="architecture-title">Как устроена Мира</h2>
+      </div>
+      <ol class="pipeline">
+        <li><h3>Распознавание</h3><p>Silero VAD выделяет речь, Whisper преобразует её в текст.</p></li>
+        <li><h3>Диалог и команды</h3><p>Локальная модель в llama.cpp формирует ответ. Роутер передаёт явные команды инструментам.</p></li>
+        <li><h3>Потоковая озвучка</h3><p>Qwen3-TTS с CUDA Graphs выдаёт PCM блоками. Буфер поддерживает воспроизведение и позволяет отменить текущую реплику.</p></li>
+        <li><h3>Аватар и окно звонка</h3><p>PCM задаёт открытие рта. VTube Studio API управляет выражением и позой, Spout передаёт кадры в окно Tkinter.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <a href="../">К портфолио</a>
+      <a href="https://github.com/KuniLika69/mira">Мира на GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Портфолио Анжелики. Мира, ComfyUI Image Agent, Game Studio, менеджер локальных моделей и Frame Ferry.">
+  <meta name="theme-color" content="#151319">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Мои работы · Анжелика">
+  <meta property="og:description" content="Локальные ИИ-системы, агентные инструменты и веб-приложения. Пять проектов с кодом, демо и замерами.">
+  <meta property="og:image" content="https://kunilika69.github.io/portfolio/assets/mira-signal.webp">
+  <link rel="canonical" href="https://kunilika69.github.io/portfolio/">
+  <link rel="icon" type="image/webp" href="assets/mira-signal.webp">
+  <link rel="stylesheet" href="assets/portfolio.css">
+  <title>Мои работы · Анжелика</title>
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="top">
+    <div class="wrap top__inner">
+      <a class="wordmark" href="./">Анжелика<span>.</span></a>
+      <nav aria-label="Разделы">
+        <a href="#projects">Проекты</a>
+        <a class="nav-github" href="https://github.com/KuniLika69">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero__intro">
+        <h1 id="page-title">Мои<br>работы<span>.</span></h1>
+        <p>Локальные ИИ-системы, инструменты для агентов и приложения с рабочими демо.</p>
+        <a class="button primary" href="#projects">Посмотреть проекты</a>
+      </div>
+
+      <article class="feature" aria-labelledby="mira-title">
+        <div class="feature__visual">
+          <img src="assets/mira-signal.webp" alt="Абстрактная иллюстрация аудиосигнала из полупрозрачных стеклянных пластин" width="1400" height="932" fetchpriority="high">
+          <div class="feature__title">
+            <p class="technical">Python · Qwen · VTube Studio</p>
+            <h2 id="mira-title">Мира</h2>
+          </div>
+        </div>
+        <div class="feature__body">
+          <p>Локальный голосовой ассистент для Windows. Слышит собеседника, отвечает голосом и переключает ракурс аватара по команде.</p>
+          <dl class="metrics" aria-label="Результаты замеров Миры">
+            <div>
+              <dt>Подготовка кадра и загрузка в Tk</dt>
+              <dd>315 <span>→</span> 26 <small>мс</small></dd>
+            </div>
+            <div>
+              <dt>Озвучка до первого сигнала PCM</dt>
+              <dd>0,50 <small>с</small></dd>
+            </div>
+          </dl>
+          <div class="links">
+            <a class="button primary" href="mira/">Кейс и интерактивное демо</a>
+            <a class="button quiet" href="https://github.com/KuniLika69/mira">GitHub</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="section-title">
+        <h2 id="projects-title">Проекты</h2>
+        <p>Проверки, исходники и рабочие примеры.</p>
+      </div>
+
+      <div class="grid">
+        <article class="project">
+          <img class="project__image" src="assets/comfyui.webp" alt="Пример обработки изображения из демо ComfyUI Image Agent" width="1200" height="720" loading="lazy">
+          <div class="project__body">
+            <p class="technical">Python · MCP · ComfyUI</p>
+            <h3>ComfyUI Image Agent</h3>
+            <p>MCP-сервер для генерации и точечного редактирования изображений. Агент выбрал верный инструмент на всех 14 контрольных запросах.</p>
+            <div class="links">
+              <a class="button outline" href="https://github.com/KuniLika69/comfyui-image-agent">Код и демо</a>
+              <a class="button quiet" href="https://github.com/KuniLika69/comfyui-image-agent/actions/runs/46423263045">Проверки CI</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <img class="project__image" src="assets/game-studio.webp" alt="Демонстрационная трёхмерная сцена из релиза Game Studio" width="1200" height="720" loading="lazy">
+          <div class="project__body">
+            <p class="technical">Rust · wgpu · egui</p>
+            <h3>Game Studio</h3>
+            <p>Редактор и движок для 2D- и 3D-игр с экспортом в Windows EXE. В проект влит локальный LLM-ревьюер с проверкой номеров строк и тестовыми примерами.</p>
+            <div class="links">
+              <a class="button outline" href="https://github.com/KuniLika69/game-studio/releases/tag/v0.23">Релиз v0.23</a>
+              <a class="button quiet" href="https://github.com/KuniLika69/game-studio/pull/1">PR и ревью</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <img class="project__image" src="assets/model-manager.webp" alt="Интерфейс менеджера локальных моделей llama.cpp" width="1200" height="720" loading="lazy">
+          <div class="project__body">
+            <p class="technical">Python · Tkinter · llama.cpp</p>
+            <h3>Сервер локальных моделей</h3>
+            <p>Четыре локальные модели за одним OpenAI-совместимым API. Менеджер переключает модели, а кейс показывает, как размер контекста повлиял на расход памяти и скорость.</p>
+            <div class="links">
+              <a class="button outline" href="https://github.com/KuniLika69/ai-portfolio">Кейс и замеры</a>
+              <a class="button quiet" href="https://github.com/KuniLika69/ai-portfolio/tree/main/model-manager">Код менеджера</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <img class="project__image" src="assets/frame-ferry.webp" alt="Редактор платформера Frame Ferry с таймлайном видео и уровнем" width="1200" height="720" loading="lazy">
+          <div class="project__body">
+            <p class="technical">JavaScript · Canvas · GitHub Pages</p>
+            <h3>Frame Ferry</h3>
+            <p>Браузерный редактор платформеров из видео. Положение платформ связано с ключевыми кадрами таймлайна, а собранный уровень можно запустить в браузере.</p>
+            <div class="links">
+              <a class="button outline" href="https://kunilika69.github.io/frame-ferry/">Запустить демо</a>
+              <a class="button quiet" href="https://github.com/KuniLika69/frame-ferry">Код</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <a class="wordmark" href="./">Анжелика<span>.</span></a>
+    <a href="https://github.com/KuniLika69">KuniLika69 на GitHub</a>
+  </footer>
+</body>
+</html>
