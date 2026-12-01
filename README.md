@@ -2,6 +2,7 @@
 
 Витрина проектов на GitHub Pages — [Мои работы](https://kunilika69.github.io/portfolio/).
 
+- [ИИ-диспетчер поддержки](https://kunilika69.github.io/portfolio/support-desk/) — маршрутизация заявок, эскалация и проверка общего сбоя на открытой очереди.
 - [Мира](https://github.com/KuniLika69/mira) — локальный голосовой ассистент, архитектура и измерения.
 - [ComfyUI Image Agent](https://github.com/KuniLika69/comfyui-image-agent) — MCP-сервер для генерации и редактирования изображений.
 - [Game Studio](https://github.com/KuniLika69/game-studio) — 2D/3D-редактор и движок на Rust.

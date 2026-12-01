@@ -70,6 +70,22 @@ nav a:hover, .footer > a:last-child:hover { color: var(--accent); }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 23px; }
 .project { display: flex; flex-direction: column; }
 .project__image { width: 100%; aspect-ratio: 5 / 2.65; height: auto; object-fit: cover; object-position: center; border-bottom: 1px solid var(--border); }
+.support-preview {
+  display: grid;
+  align-content: center;
+  gap: clamp(10px, 2vw, 22px);
+  min-height: 186px;
+  aspect-ratio: 5 / 2.65;
+  padding: clamp(18px, 3.8vw, 42px);
+  border-bottom: 1px solid var(--border);
+  background: radial-gradient(ellipse at 18% 0%, #294840, transparent 70%), linear-gradient(125deg, #1d2927, #24202c);
+}
+.support-preview figcaption, .support-preview dt { color: #d5dfd9; font-size: .88rem; }
+.support-preview__times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.support-preview__times > div { display: grid; border-top: 2px solid #78b9a2; padding-top: 7px; }
+.support-preview__times > div + div { border-color: var(--alt); }
+.support-preview dd { grid-row: 1; font: 660 clamp(1.7rem, 3.65vw, 3.15rem)/1.15 "Cascadia Mono", "Consolas", monospace; }
+.support-preview > p { font-size: .92rem; color: #a7dcc6; }
 .project__body { display: flex; flex-direction: column; align-items: start; flex: 1; padding: 25px 28px 26px; }
 .project h3 { margin-block: 6px 11px; font-size: clamp(1.5rem, 2.7vw, 2.15rem); line-height: 1.14; letter-spacing: -.04em; }
 .project__body .links { margin-top: auto; padding-top: 20px; }

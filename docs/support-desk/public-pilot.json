@@ -1,0 +1,115 @@
+{
+  "scenario": {
+    "tickets": [
+      {
+        "id": "HA-190478",
+        "created_at": "2026-11-04T22:23:55Z",
+        "site": "Заявитель 1",
+        "service": "Home Assistant · Alexa Devices",
+        "title": "#190478 · Устройства регулярно становились недоступны после обновления",
+        "signal": "alexa_rate_limited",
+        "reported_release": "2026.11.0",
+        "source_url": "https://github.com/home-assistant/core/issues/190478"
+      },
+      {
+        "id": "HA-190519",
+        "created_at": "2026-11-05T05:59:17Z",
+        "site": "Заявитель 2",
+        "service": "Home Assistant · Alexa Devices",
+        "title": "#190519 · Устройства недоступны, в журнале ошибка Too Many Requests",
+        "signal": "alexa_rate_limited",
+        "reported_release": "2026.11.0",
+        "source_url": "https://github.com/home-assistant/core/issues/190519"
+      },
+      {
+        "id": "HA-190732",
+        "created_at": "2026-11-05T18:57:51Z",
+        "site": "Заявитель 3",
+        "service": "Home Assistant · Alexa Devices",
+        "title": "#190732 · Интеграция не завершается при ошибке Too Many Requests",
+        "signal": "alexa_rate_limited",
+        "reported_release": "2026.11.0",
+        "source_url": "https://github.com/home-assistant/core/issues/190732"
+      },
+      {
+        "id": "HA-190877",
+        "created_at": "2026-11-06T11:22:51Z",
+        "site": "Заявитель 4",
+        "service": "Home Assistant · Alexa Devices",
+        "title": "#190877 · Сообщение о недоступности устройств Alexa",
+        "signal": "alexa_rate_limited",
+        "reported_release": "2026.11.0",
+        "source_url": "https://github.com/home-assistant/core/issues/190877"
+      },
+      {
+        "id": "HA-190996",
+        "created_at": "2026-11-06T22:07:10Z",
+        "site": "Заявитель 5",
+        "service": "Home Assistant · Alexa Devices",
+        "title": "#190996 · Интеграция Alexa Devices перестала работать после обновления",
+        "signal": "alexa_rate_limited",
+        "reported_release": "2026.11.0",
+        "source_url": "https://github.com/home-assistant/core/issues/190996"
+      },
+      {
+        "id": "HA-191013",
+        "created_at": "2026-11-07T03:44:04Z",
+        "site": "Заявитель 6",
+        "service": "Home Assistant · Alexa Devices",
+        "title": "#191013 · Интеграция Alexa Devices не запускается из-за ответа 429",
+        "signal": "alexa_rate_limited",
+        "reported_release": "2026.11.0",
+        "source_url": "https://github.com/home-assistant/core/issues/191013"
+      }
+    ],
+    "deployments": [],
+    "releases": [
+      {
+        "id": "HA-2026.11.0",
+        "published_at": "2026-11-04T17:32:55Z",
+        "service": "Home Assistant · Alexa Devices",
+        "release": "2026.11.0"
+      }
+    ],
+    "incidents": [
+      {
+        "id": "HA-I190478",
+        "title": "Сбой интеграции Alexa Devices подтверждён владельцем кода",
+        "detected_at": "2026-11-04T22:28:24Z",
+        "ticket_ids": [
+          "HA-190478",
+          "HA-190519",
+          "HA-190732",
+          "HA-190877",
+          "HA-190996",
+          "HA-191013"
+        ]
+      }
+    ],
+    "settings": {
+      "min_sites": 3,
+      "window_minutes": 1440,
+      "lookback_minutes": 10080
+    }
+  },
+  "source": {
+    "label": "Публичные обращения Home Assistant Core / Alexa Devices",
+    "issue_url": "https://github.com/home-assistant/core/issues/190478",
+    "release_url": "https://github.com/home-assistant/core/releases/tag/2026.11.0",
+    "incident_url": "https://github.com/home-assistant/core/issues/190478#issuecomment-6643756891",
+    "selected_issues": [
+      190478,
+      190519,
+      190732,
+      190877,
+      190996,
+      191013
+    ],
+    "skipped_issues": [],
+    "snapshot_notice": "Снимок собран с публичных страниц GitHub. Текст обращений мог меняться после их создания. Для прогона выбраны сообщения об одном известном сбое.",
+    "scope_note": "Заявители обозначают отдельные источники сообщений. Их местоположение и время установки версии неизвестны, а дата выпуска — время публичной публикации.",
+    "mode": "snapshot",
+    "captured_at": "2026-12-01T23:15:11Z",
+    "capture_method": "github-public-web"
+  }
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Локальный диспетчер поддержки. Маршрутизация заявок, поиск массовых сбоев и проверка на открытых обращениях Home Assistant.">
+  <meta name="theme-color" content="#151319">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ИИ-диспетчер поддержки · Анжелика">
+  <meta property="og:description" content="Поиск массовых сбоев и маршрутизация заявок. Синтетическая проверка и отдельный пилот на открытых обращениях Home Assistant.">
+  <link rel="canonical" href="https://kunilika69.github.io/portfolio/support-desk/">
+  <link rel="icon" type="image/webp" href="../assets/mira-signal.webp">
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <link rel="stylesheet" href="case.css">
+  <title>ИИ-диспетчер поддержки · Анжелика</title>
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="top">
+    <div class="wrap top__inner">
+      <a class="wordmark" href="../">Анжелика<span>.</span></a>
+      <nav aria-label="Разделы">
+        <a href="../#projects">Проекты</a>
+        <a class="nav-github" href="https://github.com/KuniLika69">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="wrap case-main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="case-hero__copy">
+        <p class="technical">Python · FastAPI · SQLite · Qwen</p>
+        <h1 id="case-title">ИИ-диспетчер поддержки<span>.</span></h1>
+        <p class="case-lead">Проект разбирает входящие заявки, подбирает инструкции и ищет общий сбой в обращениях из разных точек. Оператор проверяет черновик или подтверждает передачу специалисту.</p>
+        <div class="links">
+          <a class="button primary" href="#pilot">Пилот на открытых заявках</a>
+          <a class="button outline" href="#checks">Результаты проверок</a>
+        </div>
+      </div>
+      <aside class="case-summary" aria-label="Итоги двух прогонов">
+        <div>
+          <p class="technical">Синтетическое демо</p>
+          <p class="case-summary__number">2 из 3</p>
+          <p>заранее заданных инцидента получили сигнал.</p>
+        </div>
+        <div>
+          <p class="technical">Открытые заявки Home Assistant</p>
+          <p class="case-summary__number case-summary__number--secondary">20 ч 29 мин</p>
+          <p>прошло от публичного подтверждения до сигнала в пилоте.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="case-section" aria-labelledby="workflow-title">
+      <div class="case-heading">
+        <h2 id="workflow-title">От заявки до решения</h2>
+      </div>
+      <ol class="case-workflow">
+        <li>
+          <h3>Разбор</h3>
+          <p>Правила определяют категорию, приоритет и необходимость эскалации. Поиск проверяет, подходит ли инструкция из базы знаний.</p>
+        </li>
+        <li>
+          <h3>Проверка оператором</h3>
+          <p>Qwen может подготовить черновик. Когда модель недоступна, правила продолжают работать, а для подходящей инструкции используется шаблон.</p>
+        </li>
+        <li>
+          <h3>Передача специалисту</h3>
+          <p>Оператор подтверждает создание задачи в тестовом трекере. SQLite хранит очередь, решения и журнал действий.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="case-section" id="checks" aria-labelledby="checks-title">
+      <div class="case-heading">
+        <p class="technical">Синтетические данные</p>
+        <h2 id="checks-title">Проверки на двух наборах</h2>
+      </div>
+      <div class="case-results">
+        <article class="case-panel">
+          <h3>Поиск общего сбоя</h3>
+          <p>20 заявок, 12 выкладок и 3 зарегистрированных инцидента. Диспетчер читает события в порядке поступления и сверяет совпадение симптомов между точками с журналом выкладок.</p>
+          <dl class="case-outcomes">
+            <div>
+              <dt>Кассовый сбой</dt>
+              <dd>Сигнал в 08:17, регистрация в 08:36 МСК. <strong>На 19 минут раньше.</strong></dd>
+            </div>
+            <div>
+              <dt>Обмен заказами</dt>
+              <dd>Сигнал <strong>на 5 минут позже</strong> регистрации.</dd>
+            </div>
+            <div>
+              <dt>Печать</dt>
+              <dd>Сигнала не было. Обращения пришли только из двух точек.</dd>
+            </div>
+          </dl>
+        </article>
+        <article class="case-panel">
+          <h3>Разбор отдельных заявок</h3>
+          <p>Первое сравнение двух версий без модели на 36 новых заявках. Полное совпадение означает верную категорию, приоритет, инструкцию и решение об эскалации одновременно.</p>
+          <table class="case-table">
+            <caption class="case-sr-only">Результаты до и после переработки маршрутизации</caption>
+            <thead>
+              <tr><th scope="col">Метрика</th><th scope="col">До</th><th scope="col">После</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Полные совпадения</th><td>15/36</td><td>26/36</td></tr>
+              <tr><th scope="row">Обязательные эскалации</th><td>14/20</td><td>17/20</td></tr>
+              <tr><th scope="row">Критические эскалации P1</th><td>5/5</td><td>4/5</td></tr>
+              <tr><th scope="row">Лишние эскалации</th><td>3/16</td><td>1/16</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section" id="pilot" aria-labelledby="pilot-title">
+      <div class="case-heading">
+        <p class="technical">Открытые данные GitHub</p>
+        <h2 id="pilot-title">Пилот на Home Assistant</h2>
+        <p>Локальный диспетчер прочитал через GitHub API шесть выбранных обращений об интеграции Alexa Devices и данные релиза Core 2026.11.0. Для сигнала требовалось три автора за 24 часа.</p>
+      </div>
+      <div class="case-pilot">
+        <ol class="case-timeline" aria-label="События пилота по времени UTC">
+          <li>
+            <time datetime="2026-11-04T17:32:55Z">4 ноября · 17:32:55 UTC</time>
+            <h3>Опубликован релиз</h3>
+            <p>В GitHub появился Core 2026.11.0.</p>
+          </li>
+          <li>
+            <time datetime="2026-11-04T22:28:24Z">4 ноября · 22:28:24 UTC</time>
+            <h3>Проблему подтвердили публично</h3>
+            <p>Владелец интеграции подтвердил проблему в обсуждении.</p>
+          </li>
+          <li>
+            <time datetime="2026-11-05T18:57:51Z">5 ноября · 18:57:51 UTC</time>
+            <h3>Сработал порог диспетчера</h3>
+            <p>После обращения третьего автора, на 20 ч 29 мин 27 с позже публичного подтверждения.</p>
+          </li>
+        </ol>
+        <aside class="case-panel case-scope" aria-labelledby="scope-title">
+          <h3 id="scope-title">Границы пилота</h3>
+          <p>География и время установки версии на каждом устройстве неизвестны. Для сравнения использовано первое найденное публичное подтверждение в выбранной цепочке. Даты создания заявок взяты из GitHub, тексты прочитаны в текущей редакции.</p>
+          <p>Пилот измеряет время сигнала на выбранных заявках. Время работы оператора и эффект на всей очереди здесь не измерялись.</p>
+        </aside>
+      </div>
+      <ul class="case-sources" aria-label="Публичные источники пилота">
+        <li><a href="https://github.com/home-assistant/core/releases/tag/2026.11.0">Релиз 2026.11.0</a></li>
+        <li><a href="https://github.com/home-assistant/core/issues/190478">Заявка #190478</a></li>
+        <li><a href="https://github.com/home-assistant/core/issues/190519">Заявка #190519</a></li>
+        <li><a href="https://github.com/home-assistant/core/issues/190732">Заявка #190732</a></li>
+        <li><a href="https://github.com/home-assistant/core/issues/190478#issuecomment-6643756891">Подтверждение</a></li>
+        <li><a href="public-pilot.json" download>Данные пилота JSON</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <a class="wordmark" href="../">Анжелика<span>.</span></a>
+    <a href="https://github.com/KuniLika69">KuniLika69 на GitHub</a>
+  </footer>
+</body>
+</html>
