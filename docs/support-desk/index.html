@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Локальный диспетчер поддержки. Маршрутизация заявок, поиск массовых сбоев и проверка на открытых обращениях Home Assistant.">
+  <meta name="description" content="Локальный диспетчер поддержки. Поиск общих сбоев без Qwen на публичных заявках Home Assistant и VS Code.">
   <meta name="theme-color" content="#151319">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ИИ-диспетчер поддержки · Анжелика">
-  <meta property="og:description" content="Поиск массовых сбоев и маршрутизация заявок. Синтетическая проверка и отдельный пилот на открытых обращениях Home Assistant.">
+  <meta property="og:description" content="Диспетчер поддержки распознал сбой Mitsubishi Comfort на исходных заявках за 1 ч 1 мин до открытия PR с исправлением.">
   <link rel="canonical" href="https://kunilika69.github.io/portfolio/support-desk/">
   <link rel="icon" type="image/webp" href="../assets/mira-signal.webp">
   <link rel="stylesheet" href="../assets/portfolio.css">
@@ -33,20 +33,20 @@
         <h1 id="case-title">ИИ-диспетчер поддержки<span>.</span></h1>
         <p class="case-lead">Проект разбирает входящие заявки, подбирает инструкции и ищет общий сбой в обращениях из разных точек. Оператор проверяет черновик или подтверждает передачу специалисту.</p>
         <div class="links">
-          <a class="button primary" href="#pilot">Пилот на открытых заявках</a>
+          <a class="button primary" href="#public-checks">Результаты на реальных заявках</a>
           <a class="button outline" href="#checks">Результаты проверок</a>
         </div>
       </div>
-      <aside class="case-summary" aria-label="Итоги двух прогонов">
+      <aside class="case-summary" aria-label="Результаты на публичных заявках">
         <div>
-          <p class="technical">Синтетическое демо</p>
-          <p class="case-summary__number">2 из 3</p>
-          <p>заранее заданных инцидента получили сигнал.</p>
+          <p class="technical">Mitsubishi Comfort</p>
+          <p class="case-summary__number">1 ч 1 мин</p>
+          <p>от сигнала по двум исходным заявкам до открытия PR с исправлением.</p>
         </div>
         <div>
-          <p class="technical">Открытые заявки Home Assistant</p>
-          <p class="case-summary__number case-summary__number--secondary">20 ч 29 мин</p>
-          <p>прошло от публичного подтверждения до сигнала в пилоте.</p>
+          <p class="technical">Повторный прогон Alexa Devices</p>
+          <p class="case-summary__number case-summary__number--secondary">12 ч 58 мин</p>
+          <p>выиграл предварительный сигнал по сравнению с обычным порогом.</p>
         </div>
       </aside>
     </section>
@@ -118,7 +118,7 @@
       <div class="case-heading">
         <p class="technical">Открытые данные GitHub</p>
         <h2 id="pilot-title">Пилот на Home Assistant</h2>
-        <p>Локальный диспетчер прочитал через GitHub API шесть выбранных обращений об интеграции Alexa Devices и данные релиза Core 2026.11.0. Для сигнала требовалось три автора за 24 часа.</p>
+        <p>Исторический прогон использует шесть открытых обращений об Alexa Devices и публикацию Core 2026.11.0. Предварительный сигнал сопоставляет симптомы у двух разных авторов одной версии. Обычный порог составляет три автора за 24 часа.</p>
       </div>
       <div class="case-pilot">
         <ol class="case-timeline" aria-label="События пилота по времени UTC">
@@ -133,8 +133,13 @@
             <p>Владелец интеграции подтвердил проблему в обсуждении.</p>
           </li>
           <li>
+            <time datetime="2026-11-05T05:59:17Z">5 ноября · 05:59:17 UTC</time>
+            <h3>Появился предварительный сигнал</h3>
+            <p>Два автора описали недоступность устройств разными словами. Сигнал пришёл через 7 ч 30 мин 53 с после публичного подтверждения.</p>
+          </li>
+          <li>
             <time datetime="2026-11-05T18:57:51Z">5 ноября · 18:57:51 UTC</time>
-            <h3>Сработал порог диспетчера</h3>
+            <h3>Сработал обычный порог</h3>
             <p>После обращения третьего автора, на 20 ч 29 мин 27 с позже публичного подтверждения.</p>
           </li>
         </ol>
@@ -150,8 +155,80 @@
         <li><a href="https://github.com/home-assistant/core/issues/190519">Заявка #190519</a></li>
         <li><a href="https://github.com/home-assistant/core/issues/190732">Заявка #190732</a></li>
         <li><a href="https://github.com/home-assistant/core/issues/190478#issuecomment-6643756891">Подтверждение</a></li>
-        <li><a href="public-pilot.json" download>Данные пилота JSON</a></li>
+        <li><a href="public-pilot.json" download>Данные первого прогона JSON</a></li>
       </ul>
+    </section>
+
+    <section class="case-section" id="public-checks" aria-labelledby="public-title">
+      <div class="case-heading">
+        <p class="technical">Открытые обращения · Исторический прогон без Qwen</p>
+        <h2 id="public-title">Сигналы на реальных заявках</h2>
+        <p>Диспетчер сопоставляет интеграцию, версию и наблюдаемый симптом у двух независимых авторов. Время сигнала сравнивается с публичной отметкой для каждого случая.</p>
+      </div>
+      <div class="case-results">
+        <article class="case-panel">
+          <h3>Mitsubishi Comfort</h3>
+          <p>Один автор сообщил, что после запуска не появились сущности. Второй описал ошибку добавления устройств. В обоих обращениях было предупреждение об учётных данных устройства.</p>
+          <dl class="case-outcomes">
+            <div>
+              <dt>Исходные тексты двух заявок</dt>
+              <dd>Сигнал при втором обращении в 20:45:41 UTC. <strong>На 1 ч 1 мин 23 с раньше открытия PR</strong>, которым позднее закрыли обе заявки.</dd>
+            </div>
+            <div>
+              <dt>Причина по данным сопровождающих</dt>
+              <dd>Интеграция пропускала устройства, когда не могла определить их локальный адрес.</dd>
+            </div>
+          </dl>
+          <ul class="case-sources" aria-label="Источники по Mitsubishi Comfort">
+            <li><a href="https://github.com/home-assistant/core/issues/172949">Заявка #172949</a></li>
+            <li><a href="https://github.com/home-assistant/core/issues/172956">Заявка #172956</a></li>
+            <li><a href="https://github.com/home-assistant/core/pull/172959">Исправление #172959</a></li>
+          </ul>
+        </article>
+        <article class="case-panel">
+          <h3>VS Code</h3>
+          <p>В выборке 14 публичных тикетов и комментариев к версии 1.129.0. Сигналы сравнивались с первой ручной меткой <code>regression</code>.</p>
+          <dl class="case-outcomes">
+            <div>
+              <dt>Версия известна из ветки</dt>
+              <dd>Предварительный сигнал за <strong>5 ч 8 мин до метки</strong>. Автор второго сообщения указал код завершения, а версию взяли из темы обсуждения.</dd>
+            </div>
+            <div>
+              <dt>Версия явно указана каждым автором</dt>
+              <dd>Предварительный сигнал через <strong>46 мин 41 с после метки</strong>. Обычный порог сработал через 21 ч 16 мин.</dd>
+            </div>
+          </dl>
+          <ul class="case-sources" aria-label="Источники по VS Code">
+            <li><a href="https://github.com/microsoft/vscode/issues/326092?timeline_page=1">Заявка и хронология</a></li>
+            <li><a href="https://github.com/microsoft/vscode/issues/326092#issuecomment-4987648030">Второе сообщение</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="false-title">
+      <div class="case-heading">
+        <h2 id="false-title">Проверка ложных тревог</h2>
+      </div>
+      <div class="case-results">
+        <article class="case-panel">
+          <h3>Core 2026.5.0 · 39 заявок</h3>
+          <p>Первый прогон ошибочно объединил пропавшее состояние ворот и отказ команд перголы. После уточнения правила сигнала на этом наборе больше не было.</p>
+          <ul class="case-sources" aria-label="Источники по Overkiz">
+            <li><a href="https://github.com/home-assistant/core/issues/169970">Гаражные ворота</a></li>
+            <li><a href="https://github.com/home-assistant/core/issues/170003">Пергола</a></li>
+          </ul>
+        </article>
+        <article class="case-panel">
+          <h3>Core 2026.7.0 · 24 заявки</h3>
+          <p>Отдельная выборка за первые сутки релиза. Использованы оригинальные заголовки и 22 дословных фрагмента описаний. Диспетчер выдал 0 сигналов и 0 ложных тревог.</p>
+          <p>Подтверждённых пар одного сбоя в выборке не было, поэтому по этому прогону нельзя оценить общую точность.</p>
+          <ul class="case-sources" aria-label="Источники июльской выборки">
+            <li><a href="https://github.com/home-assistant/core/issues?q=is%3Aissue+created%3A2026-07-01T17%3A50%3A22Z..2026-07-02T17%3A50%3A22Z+%222026.7.0%22+sort%3Acreated-asc">Заявки из GitHub</a></li>
+            <li><a href="https://github.com/home-assistant/core/releases/tag/2026.7.0">Релиз 2026.7.0</a></li>
+          </ul>
+        </article>
+      </div>
     </section>
   </main>
 
